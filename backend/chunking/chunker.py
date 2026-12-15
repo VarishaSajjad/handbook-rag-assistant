@@ -1,6 +1,6 @@
 
 import json
-import uuid
+import hashlib
 from pathlib import Path
 
 
@@ -10,7 +10,8 @@ CHUNK_OVERLAP = 100
 
 def chunk_document(document: dict) -> list:
     """
-    Split a document into smaller overlapping chunks.
+    Split a document into smaller overlapping chunks
+    with stable IDs.
     """
 
     text = document["text"]
@@ -18,13 +19,20 @@ def chunk_document(document: dict) -> list:
 
     chunks = []
     start = 0
+    chunk_index = 0
 
     while start < len(words):
         end = start + CHUNK_SIZE
         chunk_text = " ".join(words[start:end])
 
+        # Generate a stable ID for each document chunk
+        unique_string = f"{document['doc_id']}_{chunk_index}"
+        chunk_id = hashlib.md5(
+            unique_string.encode("utf-8")
+        ).hexdigest()
+
         chunk = {
-            "chunk_id": str(uuid.uuid4()),
+            "chunk_id": chunk_id,
             "doc_id": document["doc_id"],
             "text": chunk_text,
             "source": document["source"],
@@ -41,6 +49,7 @@ def chunk_document(document: dict) -> list:
         chunks.append(chunk)
 
         start += CHUNK_SIZE - CHUNK_OVERLAP
+        chunk_index += 1
 
     return chunks
 

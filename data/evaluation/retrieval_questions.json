@@ -1,0 +1,43 @@
+
+[
+  {
+    "question": "Can employees work from home?",
+    "relevant_doc_ids": ["hr-remote-work-policy"]
+  },
+  {
+    "question": "How many days of annual leave do employees receive?",
+    "relevant_doc_ids": ["hr-leave-policy-v2"]
+  },
+  {
+    "question": "What will the secondary caregiver leave entitlement be for births and adoptions on or after January 1, 2027?",
+    "relevant_doc_ids": ["hr-parental-leave-policy-2027"]
+  },
+  {
+    "question": "How do employees request reimbursement for expenses?",
+    "relevant_doc_ids": ["fin-expense-policy"]
+  },
+  {
+    "question": "What should I do if I forget my company password?",
+    "relevant_doc_ids": ["it-password-policy"]
+  },
+  {
+    "question": "How do engineers deploy software to production?",
+    "relevant_doc_ids": ["eng-deploy-runbook"]
+  },
+  {
+    "question": "How many paid holidays does the company provide?",
+    "relevant_doc_ids": ["hr-working-hours-holidays"]
+  },
+  {
+    "question": "What is the process for requesting a new laptop?",
+    "relevant_doc_ids": ["it-laptop-policy"]
+  },
+  {
+    "question": "How much is the home office equipment allowance?",
+    "relevant_doc_ids": ["hr-wfh-equipment"]
+  },
+  {
+    "question": "What is the resignation notice period?",
+    "relevant_doc_ids": ["hr-notice-and-exit"]
+  }
+]
